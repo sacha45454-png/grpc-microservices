@@ -1,0 +1,3 @@
+-r recommendations/requirements.txt
+-r marketplace/requirements.txt
+requests

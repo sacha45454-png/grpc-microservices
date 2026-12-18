@@ -1,0 +1,63 @@
+
+=== 1. Запуск Recommendations (gRPC, порт 50051) ===
+Recommendations готов: localhost:50051
+
+=== 2. Запуск Marketplace (FastAPI/uvicorn, порт 8000) ===
+Marketplace готов: http://127.0.0.1:8000 (Swagger UI: http://127.0.0.1:8000/docs)
+
+=== 3. Интеграционные тесты Marketplace ===
+..                                                                       [100%]
+2 passed in 0.11s
+
+=== 4. REST API: рекомендации (REST -> gRPC) ===
+GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2 -> 200
+[
+  {
+    "id": 7,
+    "title": "Dune"
+  },
+  {
+    "id": 6,
+    "title": "Ender's Game"
+  }
+]
+
+=== 5. Валидация FastAPI: max_results вне диапазона ===
+GET /api/v1/recommendations?user_id=1&max_results=50 -> 422: Input should be less than or equal to 10
+
+=== 6. HTML-страница ===
+GET / -> 200, title present: True, <li> count: 3
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Online Books For You</title>
+  </head>
+  <body>
+    <h1>Mystery books you may like</h1>
+    <ul>
+      <li>The Hound of the Baskervilles</li>
+      <li>The Maltese Falcon</li>
+      <li>The Name of the Rose</li>
+    </ul>
+  </body>
+</html>
+
+=== 7. Отказоустойчивость: останавливаем Recommendations ===
+GET /api/v1/recommendations?user_id=1 -> 503
+{"detail": "Recommendations service is unavailable"}
+
+=== 8. Восстановление: перезапускаем Recommendations ===
+GET /api/v1/recommendations?user_id=1&category=mystery&max_results=2 -> 200
+[
+  {
+    "id": 3,
+    "title": "The Hound of the Baskervilles"
+  },
+  {
+    "id": 2,
+    "title": "Murder on the Orient Express"
+  }
+]
+
+Демонстрация завершена успешно.

@@ -1,0 +1,12 @@
+INFO:     Started server process [12660]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62156 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62157 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62159 - "GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62160 - "GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62161 - "GET /api/v1/recommendations?user_id=1&max_results=50 HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:62162 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62163 - "GET /api/v1/recommendations?user_id=1 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62168 - "GET /api/v1/recommendations?user_id=1&category=mystery&max_results=2 HTTP/1.1" 200 OK

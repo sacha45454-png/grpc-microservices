@@ -1,0 +1,31 @@
+name: grpc-microservices
+services:
+  marketplace:
+    environment:
+      RECOMMENDATIONS_HOST: recommendations
+    image: marketplace
+    networks:
+      default: null
+    build:
+      context: S:\45\grpc-microservices
+      dockerfile: marketplace/Dockerfile
+    depends_on:
+      recommendations:
+        condition: service_started
+        required: true
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8000
+        published: "8000"
+        protocol: tcp
+  recommendations:
+    image: recommendations
+    networks:
+      default: null
+    build:
+      context: S:\45\grpc-microservices
+      dockerfile: recommendations/Dockerfile
+networks:
+  default:
+    name: grpc-microservices_default

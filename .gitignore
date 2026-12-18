@@ -1,0 +1,29 @@
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Код, генерируемый из protobuf
+recommendations/recommendations_pb2.py
+recommendations/recommendations_pb2.pyi
+recommendations/recommendations_pb2_grpc.py
+marketplace/recommendations_pb2.py
+marketplace/recommendations_pb2.pyi
+marketplace/recommendations_pb2_grpc.py
+
+# Логи и временные файлы
+*.log
+!docs/logs/*.log
+*.pid
+.demo-logs/
+.env
+.idea/
+.vscode/
